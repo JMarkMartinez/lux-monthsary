@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 3rd Monthsary, Lux 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #f472b6;
+      --pink-light: #fce7f3;
+      --pink-dark: #db2777;
+      --violet: #a855f7;
+      --violet-light: #ede9fe;
+      --violet-dark: #7c3aed;
+      --rose: #fb7185;
+      --cream: #fff7f9;
+      --text-dark: #2d1b3d;
+      --text-mid: #6b4c7a;
+      --text-light: #c084fc;
+      --glass: rgba(255,255,255,0.25);
+      --glass-border: rgba(255,255,255,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── MUSIC PLAYER ── */
+    .music-player {
+      position: fixed; bottom: 20px; left: 16px;
+      z-index: 200;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(244,114,182,0.25);
+      border-radius: 50px;
+      padding: 8px 16px 8px 8px;
+      box-shadow: 0 8px 32px rgba(168,85,247,0.18);
+      opacity: 0; pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .music-player.visible {
+      opacity: 1; pointer-events: all;
+      transform: translateY(0);
+    }
+    .music-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      border: none; color: #fff; font-size: 0.85rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(168,85,247,0.3);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .music-btn:hover { transform: scale(1.1); }
+    .music-info { display: flex; flex-direction: column; gap: 4px; }
+    .music-label {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--text-mid); white-space: nowrap;
+    }
+    .music-bar-wrap {
+      width: 80px; height: 4px;
+      background: var(--violet-light); border-radius: 2px; overflow: hidden;
+    }
+    .music-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--violet));
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+    .music-bar.playing {
+      animation: musicPulse 1.5s ease infinite;
+    }
+    @keyframes musicPulse {
+      0%,100% { width: 30%; }
+      25%      { width: 70%; }
+      50%      { width: 50%; }
+      75%      { width: 90%; }
+    }
+
+    /* ── FLOATING HEARTS BG ── */
+    .hearts-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .heart-particle {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.2rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ── NAV DOTS ── */
+    .nav-dots {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
+      z-index: 100; display: flex; flex-direction: column; gap: 10px;
+    }
+    .nav-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(168,85,247,0.3); border: 2px solid var(--violet);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .nav-dot.active { background: var(--violet); transform: scale(1.4); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative; z-index: 1;
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 60px 20px 40px;
+      overflow: hidden;
+    }
+
+    /* ══════════════════════════════
+       SECTION 1 — HERO
+    ══════════════════════════════ */
+    #hero {
+      background: linear-gradient(145deg, #fdf2f8 0%, #fae8ff 50%, #ede9fe 100%);
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 6px 18px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      color: var(--violet-dark); text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 9vw, 5rem);
+      line-height: 1.1;
+      color: var(--text-dark);
+      animation: fadeDown 0.9s ease 0.1s both;
+    }
+    .hero-title span { color: var(--violet); font-style: italic; }
+    .hero-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.3rem, 5vw, 2rem);
+      color: var(--pink-dark);
+      margin-top: 12px;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+    .hero-msg {
+      max-width: 340px;
+      font-size: 0.95rem; line-height: 1.7;
+      color: var(--text-mid);
+      margin: 20px auto 0;
+      animation: fadeDown 1.1s ease 0.3s both;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 36px;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #fff; font-weight: 500; font-size: 0.95rem;
+      padding: 14px 32px; border-radius: 50px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(168,85,247,0.35);
+      animation: fadeDown 1.2s ease 0.4s both, pulse 2.5s ease 1.6s infinite;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(168,85,247,0.45); }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 8px 30px rgba(168,85,247,0.35); }
+      50%      { box-shadow: 0 8px 45px rgba(168,85,247,0.6); }
+    }
+    .hero-decor {
+      position: absolute;
+      border-radius: 50%; filter: blur(60px); pointer-events: none;
+    }
+    .hero-decor-1 {
+      width: 300px; height: 300px;
+      background: rgba(244,114,182,0.18);
+      top: -80px; left: -100px;
+    }
+    .hero-decor-2 {
+      width: 250px; height: 250px;
+      background: rgba(168,85,247,0.15);
+      bottom: -60px; right: -80px;
+    }
+    .hero-months {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 28px;
+      animation: fadeDown 1s ease 0.25s both;
+    }
+    .month-pill {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem;
+      color: #fff;
+    }
+    .month-pill.active {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      box-shadow: 0 6px 20px rgba(168,85,247,0.4);
+      transform: scale(1.15);
+    }
+    .month-pill.past {
+      background: rgba(168,85,247,0.2);
+      color: var(--violet);
+    }
+    .month-sep { font-size: 1.2rem; color: var(--pink); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       SECTION 2 — OUR STORY CAROUSEL
+    ══════════════════════════════ */
+    #story {
+      background: linear-gradient(160deg, #fae8ff 0%, #fdf2f8 100%);
+    }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--violet); font-weight: 500; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: var(--text-dark); text-align: center; margin-bottom: 8px;
+    }
+    .section-title em { font-style: italic; color: var(--violet); }
+    .section-sub {
+      font-size: 0.9rem; color: var(--text-mid); text-align: center;
+      margin-bottom: 36px; max-width: 300px;
+    }
+
+    /* CAROUSEL */
+    .carousel-wrap { width: 100%; max-width: 480px; position: relative; }
+    .carousel-track-outer {
+      overflow: hidden; border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(168,85,247,0.15);
+    }
+    .carousel-track {
+      display: flex; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .carousel-slide {
+      min-width: 100%; position: relative;
+    }
+
+    /* STORY CARD */
+    .story-card {
+      background: #fff;
+      padding: 28px 24px 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .story-img-wrap {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 16px; overflow: hidden;
+      background: linear-gradient(135deg, var(--pink-light), var(--violet-light));
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .story-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .story-img-placeholder {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--violet); opacity: 0.5;
+    }
+    .story-img-placeholder .cam-icon { font-size: 2.5rem; }
+    .story-img-placeholder span { font-size: 0.78rem; font-weight: 500; }
+    .story-month-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #fff; font-size: 0.72rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 50px; letter-spacing: 0.05em;
+    }
+    .story-content { padding: 0 4px; }
+    .story-chapter {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--pink-dark); font-weight: 600; margin-bottom: 4px;
+    }
+    .story-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--text-dark); margin-bottom: 8px;
+    }
+    .story-text {
+      font-size: 0.88rem; color: var(--text-mid); line-height: 1.7;
+    }
+
+    /* CAROUSEL CONTROLS */
+    .carousel-controls {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      margin-top: 20px;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--violet-light);
+      background: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--violet);
+      transition: all 0.2s; box-shadow: 0 4px 12px rgba(168,85,247,0.1);
+    }
+    .carousel-btn:hover { background: var(--violet); color: #fff; border-color: var(--violet); }
+    .carousel-dots-row { display: flex; gap: 8px; }
+    .carousel-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--violet-light); cursor: pointer; transition: all 0.3s;
+    }
+    .carousel-dot.active {
+      background: var(--violet); width: 24px; border-radius: 4px;
+    }
+
+    /* ══════════════════════════════
+       SECTION 3 — MEMORY GALLERY CAROUSEL
+    ══════════════════════════════ */
+    #gallery {
+      background: linear-gradient(160deg, #fff7f9 0%, #fae8ff 100%);
+    }
+    .gallery-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(244,114,182,0.12);
+    }
+    .gallery-img {
+      width: 100%; aspect-ratio: 1/1;
+      background: linear-gradient(135deg, var(--pink-light), var(--violet-light));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(126,34,206,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .gallery-card:hover .gallery-overlay,
+    .gallery-card:focus-within .gallery-overlay { opacity: 1; }
+    .gallery-caption {
+      color: #fff; font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem; line-height: 1.3;
+    }
+    .gallery-info {
+      padding: 14px 16px 16px;
+    }
+    .gallery-tag {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--pink-dark); font-weight: 600; margin-bottom: 4px;
+    }
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--text-dark);
+    }
+
+    /* ══════════════════════════════
+       SECTION 4 — QUIZ GAME
+    ══════════════════════════════ */
+    #quiz {
+      background: linear-gradient(145deg, #ede9fe 0%, #fce7f3 100%);
+    }
+    .quiz-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px 22px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 20px 60px rgba(168,85,247,0.18);
+    }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+    }
+    .quiz-progress-bar-wrap {
+      flex: 1; height: 6px;
+      background: var(--violet-light); border-radius: 3px; margin-right: 12px;
+    }
+    .quiz-progress-bar {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--violet));
+      transition: width 0.5s ease;
+    }
+    .quiz-counter {
+      font-size: 0.8rem; font-weight: 600; color: var(--violet);
+      white-space: nowrap;
+    }
+    .quiz-q-label {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--pink-dark); font-weight: 600; margin-bottom: 8px;
+    }
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--text-dark);
+      line-height: 1.4; margin-bottom: 24px; min-height: 56px;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--violet-light);
+      background: var(--cream);
+      font-size: 0.92rem; color: var(--text-dark);
+      cursor: pointer; text-align: left;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--violet);
+      background: var(--violet-light);
+      transform: translateX(4px);
+    }
+    .quiz-option.correct {
+      background: #dcfce7; border-color: #22c55e; color: #15803d;
+    }
+    .quiz-option.wrong {
+      background: #fee2e2; border-color: #ef4444; color: #b91c1c;
+    }
+    .quiz-option:disabled { cursor: not-allowed; }
+    .quiz-feedback {
+      margin-top: 16px; min-height: 36px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.15rem; text-align: center;
+      color: var(--violet); transition: opacity 0.3s;
+    }
+    .quiz-next {
+      margin-top: 18px; width: 100%;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #fff; border: none; border-radius: 14px;
+      padding: 14px; font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; display: none;
+      box-shadow: 0 6px 20px rgba(168,85,247,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .quiz-next:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168,85,247,0.4); }
+    .quiz-result {
+      text-align: center; display: none;
+    }
+    .quiz-result-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+    .quiz-result-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; color: var(--violet-dark); font-weight: 700;
+    }
+    .quiz-result-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem; color: var(--text-mid);
+      margin: 8px 0 20px; line-height: 1.4;
+    }
+    .quiz-restart {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 12px 28px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; box-shadow: 0 6px 20px rgba(168,85,247,0.3);
+      transition: transform 0.2s;
+    }
+    .quiz-restart:hover { transform: scale(1.05); }
+
+    /* ══════════════════════════════
+       SECTION 5 — LOVE LETTER
+    ══════════════════════════════ */
+    #letter {
+      background: linear-gradient(160deg, #fdf2f8 0%, #ede9fe 100%);
+      text-align: center;
+    }
+    .letter-paper {
+      background: #fffaf9;
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      max-width: 420px; width: 100%;
+      box-shadow: 0 24px 80px rgba(219,39,119,0.12), 0 0 0 1px rgba(244,114,182,0.15);
+      position: relative; overflow: hidden;
+    }
+    .letter-paper::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--violet), var(--pink));
+    }
+    .letter-seal {
+      font-size: 2.8rem; margin-bottom: 20px;
+      display: block;
+      animation: sealBounce 2s ease infinite;
+    }
+    @keyframes sealBounce {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.12); }
+    }
+    .letter-to {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem; color: var(--pink-dark); margin-bottom: 20px;
+    }
+    .letter-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; line-height: 1.85;
+      color: var(--text-dark); text-align: left;
+    }
+    .letter-body p + p { margin-top: 16px; }
+    .letter-sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem; color: var(--violet);
+      margin-top: 24px; text-align: right;
+    }
+    .letter-footer-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem; color: var(--pink-dark);
+      margin-top: 32px;
+      animation: fadeInUp 1s ease both;
+    }
+    .letter-hearts {
+      display: flex; justify-content: center; gap: 10px;
+      margin-top: 16px; font-size: 1.4rem;
+      animation: fadeInUp 1.2s ease 0.2s both;
+    }
+    .letter-hearts span {
+      display: inline-block;
+      animation: heartbeat 1.5s ease infinite;
+    }
+    .letter-hearts span:nth-child(2) { animation-delay: 0.2s; }
+    .letter-hearts span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.25); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PETALS ── */
+    .petal {
+      position: absolute; pointer-events: none;
+      font-size: 1.1rem; opacity: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.4; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 480px) {
+      .hero-title { font-size: 3.2rem; }
+      .story-card { padding: 32px 28px; }
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 80px 40px 60px; }
+      .carousel-wrap { max-width: 560px; }
+      .quiz-card { padding: 36px 32px; }
+      .letter-paper { padding: 48px 44px 44px; }
+      .letter-body { font-size: 1.05rem; }
+    }
+
+    @media (min-width: 1024px) {
+      section { padding: 100px 60px; }
+      .hero-title { font-size: 5rem; }
+      .carousel-wrap { max-width: 600px; }
+      .quiz-card { max-width: 520px; }
+      .letter-paper { max-width: 540px; padding: 56px 52px; }
+      .hero-decor-1 { width: 500px; height: 500px; }
+      .hero-decor-2 { width: 400px; height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Audio -->
+<audio id="bgMusic" loop>
+  <source src="audio/our-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Player Widget -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+  <div class="music-info">
+    <div class="music-label">Our Song 🎵</div>
+    <div class="music-bar-wrap">
+      <div class="music-bar" id="musicBarAnim"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Hearts BG -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Nav Dots -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" onclick="goTo(0)" title="Home"></div>
+  <div class="nav-dot" onclick="goTo(1)" title="Our Story"></div>
+  <div class="nav-dot" onclick="goTo(2)" title="Memories"></div>
+  <div class="nav-dot" onclick="goTo(3)" title="Quiz"></div>
+  <div class="nav-dot" onclick="goTo(4)" title="Letter"></div>
+</nav>
+
+<!-- ═══════════════════════════════
+     SECTION 1 — HERO
+════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-decor hero-decor-1"></div>
+  <div class="hero-decor hero-decor-2"></div>
+
+  <div class="hero-badge">✨ A special surprise for you</div>
+
+  <h1 class="hero-title">Happy <span>3rd</span><br>Monthsary</h1>
+  <p class="hero-subtitle">my dearest Lux 💜</p>
+
+  <div class="hero-months">
+    <div class="month-pill past">1</div>
+    <span class="month-sep">·</span>
+    <div class="month-pill past">2</div>
+    <span class="month-sep">·</span>
+    <div class="month-pill active">3</div>
+  </div>
+
+  <p class="hero-msg">Three months of laughter, warmth, and everything in between. This little page is made with love, just for you.</p>
+
+  <button class="hero-cta" onclick="goTo(1)">
+    Start our story <span>→</span>
+  </button>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 2 — OUR STORY
+════════════════════════════════ -->
+<section id="story">
+  <p class="section-label">Chapter by chapter</p>
+  <h2 class="section-title">Our <em>Story</em></h2>
+  <p class="section-sub">Three months, three chapters : all written by us.</p>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="storyTrack">
+
+        <!-- Slide 1 -->
+        <div class="carousel-slide">
+          <div class="story-card">
+            <div class="story-img-wrap">
+              <!-- Replace src with your photo -->
+              <img src="images/story1.jpeg" alt="Our story month 1" />
+              <span class="story-month-tag">Month 1</span>
+            </div>
+            <div class="story-content">
+              <div class="story-chapter">Chapter One</div>
+              <h3 class="story-heading">The Beginning 🌸</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+          <div class="story-card">
+            <div class="story-img-wrap">
+              <img src="images/story2.png" alt="Our story month 1" />
+              <span class="story-month-tag">Month 2</span>
+            </div>
+            <div class="story-content">
+              <div class="story-chapter">Chapter Two</div>
+              <h3 class="story-heading">Getting Closer 💕</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+          <div class="story-card">
+            <div class="story-img-wrap">
+              <img src="images/story3.png" alt="Our story month 1" />
+              <span class="story-month-tag">Month 3</span>
+            </div>
+            <div class="story-content">
+              <div class="story-chapter">Chapter Three</div>
+              <h3 class="story-heading">Still Falling 💜</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="storyPrev">←</button>
+      <div class="carousel-dots-row" id="storyDots"></div>
+      <button class="carousel-btn" id="storyNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 3 — MEMORY GALLERY
+════════════════════════════════ -->
+<section id="gallery">
+  <p class="section-label">Our little collection</p>
+  <h2 class="section-title"><em>Memories</em> we made</h2>
+  <p class="section-sub">Swipe through the moments that made us, us.</p>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="galleryTrack">
+
+        <!-- Gallery Slide 1 -->
+        <div class="carousel-slide">
+          <div class="gallery-card">
+            <div class="gallery-img">
+              <!-- Replace src with your photo -->
+              <img src="images/story4.jpeg" alt="Our story month 1" />
+              <div class="gallery-overlay">
+                <p class="gallery-caption">"Sobra kilig natin dito yieee 🌸"</p>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <div class="gallery-tag">Memory #1</div>
+              <div class="gallery-title">Valentines Day</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Slide 2 -->
+        <div class="carousel-slide">
+          <div class="gallery-card">
+            <div class="gallery-img">
+              <img src="images/story5.png" alt="Our story month 1" />
+              <div class="gallery-overlay">
+                <p class="gallery-caption">"First time nato's Mang Inasal hehe 💜"</p>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <div class="gallery-tag">Memory #2</div>
+              <div class="gallery-title">Just the Two of Us</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Slide 3 -->
+        <div class="carousel-slide">
+          <div class="gallery-card">
+            <div class="gallery-img">
+              <img src="images/story6.png" alt="Our story month 1" />
+              <div class="gallery-overlay">
+                <p class="gallery-caption">"Number 1 supporter nako 🌷"</p>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <div class="gallery-tag">Memory #3</div>
+              <div class="gallery-title">A Day to Remember</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Slide 4 -->
+        <div class="carousel-slide">
+          <div class="gallery-card">
+            <div class="gallery-img">
+              <img src="images/story7.png" alt="Our story month 1" />
+              <div class="gallery-overlay">
+                <p class="gallery-caption">"First 7/11 date with you yieee 💕"</p>
+              </div>
+            </div>
+            <div class="gallery-info">
+              <div class="gallery-tag">Memory #4</div>
+              <div class="gallery-title">My Favorite View</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="galleryPrev">←</button>
+      <div class="carousel-dots-row" id="galleryDots"></div>
+      <button class="carousel-btn" id="galleryNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 4 — QUIZ
+════════════════════════════════ -->
+<section id="quiz">
+  <p class="section-label">A little challenge 🎮</p>
+  <h2 class="section-title">How well does<br><em>Lux</em> know Yang?</h2>
+  <p class="section-sub">Answer carefully, babyyy! 💜</p>
+
+  <div class="quiz-card">
+    <!-- Quiz Playing State -->
+    <div id="quizPlay">
+      <div class="quiz-header">
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-bar" id="quizBar" style="width:0%"></div>
+        </div>
+        <div class="quiz-counter" id="quizCounter">1 / 5</div>
+      </div>
+      <div class="quiz-q-label">Question</div>
+      <div class="quiz-question" id="quizQuestion">Loading...</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next Question →</button>
+    </div>
+
+    <!-- Quiz Result State -->
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-emoji" id="resultEmoji">🎉</div>
+      <div class="quiz-result-score" id="resultScore">5/5</div>
+      <div class="quiz-result-msg" id="resultMsg">You know me so well!</div>
+      <button class="quiz-restart" onclick="restartQuiz()">Play Again 🔄</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     SECTION 5 — LOVE LETTER
+════════════════════════════════ -->
+<section id="letter">
+  <p class="section-label">From the heart</p>
+  <h2 class="section-title">A little <em>love letter</em></h2>
+
+  <div class="letter-paper" id="letterPaper">
+    <span class="letter-seal">💌</span>
+    <div class="letter-to">My dearest Lux,</div>
+    <div class="letter-body">
+      <p>Three months ago, something shifted; quietly, beautifully, the way the best things always do. You came into my life and somehow made everything a little warmer, a little more colorful.</p>
+      <p>I love the way you laugh. I love how you make even the smallest moments feel worth remembering. I love that being with you feels both exciting and peaceful at the same time.</p>
+      <p>I don't know what the future holds, but I know that I want you in it. Every chapter, every ordinary day, every adventure we haven't had yet. I want all of it with you.</p>
+      <p>Thank you for being you. Thank you for choosing us.</p>
+    </div>
+    <div class="letter-sig">Always yours,<br>Yang 💜</div>
+  </div>
+
+  <p class="letter-footer-msg">To many more months, my love 🌸</p>
+  <div class="letter-hearts">
+    <span>💜</span><span>🩷</span><span>💜</span>
+  </div>
+</section>
+
+<script>
+  /* ── FLOATING HEARTS ── */
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['💜','🩷','💕','✨','🌸','💫','🫶'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-particle';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    heartsBg.appendChild(h);
+  }
+
+  /* ── PETALS on Letter Section ── */
+  const letterSection = document.getElementById('letter');
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = ['🌸','🌷','✿','❀'][Math.floor(Math.random() * 4)];
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    letterSection.appendChild(p);
+  }
+
+  /* ── SECTION NAV ── */
+  const sections = ['hero','story','gallery','quiz','letter'];
+  const navDots = document.querySelectorAll('.nav-dot');
+
+  function goTo(idx) {
+    document.getElementById(sections[idx]).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target.id);
+        navDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => observer.observe(document.getElementById(s)));
+
+  /* ── CAROUSEL FACTORY ── */
+  function makeCarousel(trackId, prevId, nextId, dotsId) {
+    const track = document.getElementById(trackId);
+    const slides = track.querySelectorAll('.carousel-slide');
+    const dotsWrap = document.getElementById(dotsId);
+    let current = 0;
+    let startX = 0;
+
+    // Build dots
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function go(n) {
+      current = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === current));
+    }
+
+    document.getElementById(prevId).addEventListener('click', () => go(current - 1));
+    document.getElementById(nextId).addEventListener('click', () => go(current + 1));
+
+    // Touch swipe
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) go(diff > 0 ? current + 1 : current - 1);
+    });
+  }
+
+  makeCarousel('storyTrack',   'storyPrev',   'storyNext',   'storyDots');
+  makeCarousel('galleryTrack', 'galleryPrev', 'galleryNext', 'galleryDots');
+
+  /* ── QUIZ ── */
+  // ✏️ EDIT THESE QUESTIONS AND ANSWERS
+  const quizData = [
+    {
+      q: "What is Yang's favorite color?",
+      options: ["Blue", "Black", "Purple", "Green"],
+      answer: 1,
+      correct: "That's right! 💜 You know me so well!",
+      wrong: "Aww, not quite! It's Black"
+    },
+    {
+      q: "What kind of food does Yang love the most?",
+      options: ["Pizza", "Ramen", "Egg", "Burgers"],
+      answer: 2,
+      correct: "Yes! Protein is life! ",
+      wrong: "Nope! Yang can't resist a good source of protein "
+    },
+    {
+      q: "How does Yang prefer to spend a lazy day?",
+      options: ["Going out with friends", "Movies & cuddles with you", "Gaming all day", "Sleeping"],
+      answer: 1,
+      correct: "Movies and cuddles with you, always 🥰",
+      wrong: "The answer is movies & cuddles with you! 🎬💜"
+    },
+    {
+      q: "What does Yang value most in a relationship?",
+      options: ["Adventure", "Honesty & loyalty", "Gifts", "Freedom"],
+      answer: 1,
+      correct: "Exactly! Honesty and loyalty mean everything 💜",
+      wrong: "It's honesty & loyalty — that's the foundation 💜"
+    },
+    {
+      q: "What word best describes how Yang feels about Lux?",
+      options: ["Lucky", "Grateful", "In love", "All of the above"],
+      answer: 3,
+      correct: "All of the above — every single one! 💜🩷",
+      wrong: "It's ALL of the above, Lux! 💜🩷"
+    }
+  ];
+
+  let currentQ = 0, score = 0, answered = false;
+
+  function loadQuestion() {
+    const data = quizData[currentQ];
+    document.getElementById('quizQuestion').textContent = data.q;
+    document.getElementById('quizCounter').textContent = `${currentQ + 1} / ${quizData.length}`;
+    document.getElementById('quizBar').style.width = `${(currentQ / quizData.length) * 100}%`;
+    document.getElementById('quizFeedback').textContent = '';
+    document.getElementById('quizNext').style.display = 'none';
+    answered = false;
+
+    const opts = document.getElementById('quizOptions');
+    opts.innerHTML = '';
+    data.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(i);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const data = quizData[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+    if (idx === data.answer) {
+      btns[idx].classList.add('correct');
+      document.getElementById('quizFeedback').textContent = data.correct;
+      score++;
+    } else {
+      btns[idx].classList.add('wrong');
+      btns[data.answer].classList.add('correct');
+      document.getElementById('quizFeedback').textContent = data.wrong;
+    }
+    document.getElementById('quizNext').style.display = 'block';
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ >= quizData.length) showResult();
+    else loadQuestion();
+  }
+
+  function showResult() {
+    document.getElementById('quizPlay').style.display = 'none';
+    const res = document.getElementById('quizResult');
+    res.style.display = 'block';
+    document.getElementById('resultScore').textContent = `${score}/${quizData.length}`;
+    const pct = score / quizData.length;
+    let emoji, msg;
+    if (pct === 1)       { emoji = '🏆'; msg = 'Perfect score! You know Yang inside out 💜'; }
+    else if (pct >= 0.6) { emoji = '💜'; msg = 'Not bad at all! You know Yang pretty well 🥰'; }
+    else if (pct >= 0.4) { emoji = '🩷'; msg = 'Keep learning, babe — there\'s more to discover! 😄'; }
+    else                 { emoji = '😂'; msg = 'Looks like we need more dates! Let\'s fix that 💕'; }
+    document.getElementById('resultEmoji').textContent = emoji;
+    document.getElementById('resultMsg').textContent = msg;
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0;
+    document.getElementById('quizResult').style.display = 'none';
+    document.getElementById('quizPlay').style.display = 'block';
+    loadQuestion();
+  }
+
+  loadQuestion();
+
+  /* ── MUSIC ── */
+  const bgMusic = document.getElementById('bgMusic');
+  const musicPlayer = document.getElementById('musicPlayer');
+  const musicBtn = document.getElementById('musicBtn');
+  const musicBarAnim = document.getElementById('musicBarAnim');
+  let musicStarted = false;
+
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      musicBtn.textContent = '⏸';
+      musicBarAnim.classList.add('playing');
+    } else {
+      bgMusic.pause();
+      musicBtn.textContent = '▶';
+      musicBarAnim.classList.remove('playing');
+    }
+  }
+
+  function fadeInMusic() {
+    if (musicStarted) return;
+    musicStarted = true;
+    bgMusic.volume = 0;
+    bgMusic.play().then(() => {
+      musicPlayer.classList.add('visible');
+      musicBtn.textContent = '⏸';
+      musicBarAnim.classList.add('playing');
+      let vol = 0;
+      const fade = setInterval(() => {
+        vol = Math.min(vol + 0.05, 0.6);
+        bgMusic.volume = vol;
+        if (vol >= 0.6) clearInterval(fade);
+      }, 150);
+    }).catch(() => {
+      // Autoplay blocked by browser — show player so Lux can tap play manually
+      musicPlayer.classList.add('visible');
+    });
+  }
+
+  // Triggers when Lux reaches the letter section
+  const letterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) fadeInMusic(); });
+  }, { threshold: 0.4 });
+  letterObserver.observe(document.getElementById('letter'));
+</script>
+</body>
+</html>
